@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+.venv/
+*.db
+
+# DVF extract: contains buyer surnames, never published
+data/raw/valeurs_foncieres_s1_2020.xlsx
