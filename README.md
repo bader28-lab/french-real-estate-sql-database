@@ -1,4 +1,4 @@
-# 🏘️ French Real Estate Sales in SQL: Building and Querying a DVF Database
+# French Real Estate Sales in SQL: Building and Querying a DVF Database
 
 **Where do property sales happen in France, at what price per square metre, and how far can the averages be trusted?** A normalized SQLite database built from the public DVF land registry extract (34,169 sales, first half of 2020), 12 business questions answered in SQL, then reviewed after delivery: a reproducible pipeline from the source files, enforced constraints, data quality checks and window functions.
 
@@ -6,7 +6,7 @@
 
 Project 5 of the OpenClassrooms Data Analyst program · Deliverables are in French; table and column names are kept in French.
 
-## 📋 Business context
+## Business context
 
 DATAImmo, the data team of a real estate network (case study), wants a database of property sales to better anticipate the market. The brief:
 
@@ -14,7 +14,7 @@ DATAImmo, the data team of a real estate network (case study), wants a database 
 2. Implement it in an open source database (SQLite), on the first half of 2020 as a proof of concept.
 3. Answer 12 questions from the managing director: volumes, price per square metre by region, department and commune, quarterly trend, rankings.
 
-## 🎯 Key results
+## Key results
 
 Figures from the revised queries, in `results/`.
 
@@ -24,17 +24,17 @@ Figures from the revised queries, in `results/`.
 - **A storage bug biased every price average**: the 18 sales without a value were stored as empty text in the delivered database and counted as 0 € per m². With real NULLs, the 2 room against 3 room gap (Q10) moves from -13.04% to -13.13%.
 - **Sales are concentrated**: 166 communes, 5.3% of those with a sale, account for half of all transactions.
 
-## 📁 Data
+## Data
 
 | Source | Content | Rows | Published here |
 |---|---|---|---|
-| DVF extract, first half of 2020 (provided by OpenClassrooms, from [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/)) | One row per apartment or house sold: date, value, address, surface, rooms | 34,169 | ❌ Raw file (contains buyer surnames); ✅ the derived `bien.csv` and `vente.csv` |
-| Geographic reference ([data.enseignementsup-recherche.gouv.fr](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-referentiel-geographique/)) | Communes, departments, regions | 38,916 | ✅ `data/raw/referentiel_geographique.xlsx` |
-| INSEE municipal population | Population by commune | 34,991 | ✅ `data/raw/donnees_communes_insee.xlsx` |
+| DVF extract, first half of 2020 (provided by OpenClassrooms, from [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/)) | One row per apartment or house sold: date, value, address, surface, rooms | 34,169 | Raw file: no (contains buyer surnames). Derived `bien.csv` and `vente.csv`: yes |
+| Geographic reference ([data.enseignementsup-recherche.gouv.fr](https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-referentiel-geographique/)) | Communes, departments, regions | 38,916 | Yes, `data/raw/referentiel_geographique.xlsx` |
+| INSEE municipal population | Population by commune | 34,991 | Yes, `data/raw/donnees_communes_insee.xlsx` |
 
 The five tables of the model are in `data/` as CSV. They contain no personal data: the buyer name column of the DVF extract is never read. DVF and the reference files are public data under the French Open Licence (Licence Ouverte).
 
-## 🔬 Approach
+## Approach
 
 ### Data model
 
@@ -73,7 +73,7 @@ I reviewed my own work after the defense. Each change is commented next to the q
 - **Data quality checks** (`sql/03_data_quality_checks.sql`): reconciliation, one sale per property, period, missing values, shared commune names, implausible prices per m² (0.7% of apartment sales are under 500 € or over 30,000 € per m²).
 - **Going further** (`sql/04_going_further.sql`): monthly trend with `LAG` and a running total, median against mean by department with `ROW_NUMBER`, Q11 with a minimum of 5 sales, concentration of sales, price deciles with `NTILE`.
 
-## 🎓 Skills
+## Skills
 
 - Design a normalized relational model from flat files: entities, keys, cardinalities, grain
 - Write a data dictionary and turn it into a schema with types and constraints
@@ -81,7 +81,7 @@ I reviewed my own work after the defense. Each change is commented next to the q
 - Write SQL from filters and joins to CTEs and window functions (`RANK`, `LAG`, `NTILE`, running totals)
 - Question an average: volume behind it, outliers, mean against median, the period it covers
 
-## 🛠️ Tech stack
+## Tech stack
 
 | Tool | Use |
 |---|---|
@@ -91,7 +91,7 @@ I reviewed my own work after the defense. Each change is commented next to the q
 | Python, pandas, openpyxl | Table preparation from the Excel sources, load, query runner |
 | Excel | Data dictionary |
 
-## 🗂️ Repository structure
+## Repository structure
 
 ```
 ├── sql/
@@ -112,7 +112,7 @@ I reviewed my own work after the defense. Each change is commented next to the q
 └── requirements.txt
 ```
 
-## ▶️ How to reproduce
+## How to reproduce
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -125,7 +125,7 @@ python scripts/run_queries.py      # writes results/*.md
 
 The database can then be opened in SQLiteStudio or with `sqlite3 dataimmo.db`.
 
-## ⚠️ Limitations
+## Limitations
 
 - **Six months, one of them in lockdown**: the extract covers January to June 2020, so no trend or seasonality can be read from it.
 - **Apartments and houses only**: the extract leaves out commercial premises and outbuildings. When a transaction covered several properties, DVF gives the total value, which can land on a single small apartment (9 million € for 10 m²). These outliers are counted, not removed, and the median is shown next to the mean.
@@ -133,10 +133,10 @@ The database can then be opened in SQLiteStudio or with `sqlite3 dataimmo.db`.
 - **First postal code only**: a commune with several postal codes keeps the first one seen in DVF.
 - **Overseas commune keys**: built as department code plus commune code (972209), not the official INSEE code (97209), to match the reference file.
 
-## 🔒 Privacy
+## Privacy
 
 The DVF extract provided for the project includes a buyer surname column. It is never read by the scripts, and the raw file is excluded from the repository. The published tables contain addresses of sold properties, which are public in DVF, and no names.
 
-## 👤 Author
+## Author
 
 **Bader B.**, Data Analyst in training at OpenClassrooms
