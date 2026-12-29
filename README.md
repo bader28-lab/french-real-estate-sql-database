@@ -139,4 +139,4 @@ The DVF extract provided for the project includes a buyer surname column. It is 
 
 ## Author
 
-**Bader B.**, Data Analyst in training at OpenClassrooms
+**Bader B.**, Data Analyst in training at OpenClassrooms · [bader.page](https://bader.page) · [LinkedIn](https://www.linkedin.com/in/bader-b-2340a13b6/)
