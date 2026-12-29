@@ -2,6 +2,8 @@
 
 **Where do property sales happen in France, at what price per square metre, and how far can the averages be trusted?** A normalized SQLite database built from the public DVF land registry extract (34,169 sales, first half of 2020), 12 business questions answered in SQL, then reviewed after delivery: a reproducible pipeline from the source files, enforced constraints, data quality checks and window functions.
 
+### Open online: [Presentation](https://bader.page/french-real-estate-sql-database/) &nbsp;·&nbsp; [SQL queries and results](https://bader.page/french-real-estate-sql-database/sql.html)
+
 [![Title slide of the presentation](images/presentation_preview.png)](deliverables/dataimmo_presentation.pdf)
 
 Project 5 of the OpenClassrooms Data Analyst program · Deliverables are in French; table and column names are kept in French.
